@@ -107,6 +107,7 @@ body.sub-page { margin: 0; background: var(--white); }
 .sub-news-item.open .sub-news-toggle { transform: rotate(45deg); }
 .sub-news-body { display: none; padding: 0 4px 24px 142px; font-size: 16px; line-height: 1.9; white-space: pre-line; max-width: 820px; }
 .sub-news-links { margin-top: 12px; white-space: normal; }
+.sub-news-img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 0 20px; border-radius: 4px; }
 .sub-news-links a { display: block; color: var(--navy); font-weight: 700; padding: 2px 0; }
 
 /* 計畫介紹 */
@@ -217,7 +218,7 @@ body.sub-page { margin: 0; background: var(--white); }
   .sub-news-head { flex-wrap: wrap; gap: 4px 12px; }
   .sub-news-date { flex-basis: 100%; }
   .sub-news-title { font-size: 17px; }
-  .sub-news-body { padding-left: 4px; }
+  .sub-news-body { padding-left: 4px; text-align: left; overflow-wrap: anywhere; }
 
   .sub-story p { font-size: 17px; }
   .sub-story p:first-child { font-size: 19px; }
