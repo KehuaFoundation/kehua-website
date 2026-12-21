@@ -42,6 +42,9 @@
     }
     $.each(list, function (i, n) {
       var body = esc(n.content);
+      if (n.image) {
+        body = '<img class="sub-news-img" src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' + body;
+      }
       var links = $.grep(n.links || [], function (l) { return l && l.url; });
       if (links.length) {
         body += '<div class="sub-news-links">' + $.map(links, function (l) {

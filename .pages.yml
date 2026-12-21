@@ -47,6 +47,12 @@ content:
             label: 主旨
             type: string
             required: true
+          - name: image
+            label: 圖片
+            description: 選填。顯示在內文上方，例如活動海報。
+            type: image
+            options:
+              media: images
           - name: content
             label: 內文
             description: 點主旨後展開的內容。按 Enter 可以換行。
