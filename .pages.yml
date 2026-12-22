@@ -120,7 +120,7 @@ content:
             type: text
       - name: timeline
         label: 本期時程
-        description: 依時間先後排列。
+        description: 依時間先後排列。日期到了，進度條會自動從藍色變成橘色（臺灣時間）。
         type: object
         list:
           collapsible:
@@ -129,7 +129,7 @@ content:
         fields:
           - name: date
             label: 日期
-            description: 例如：116.02.15（一）12:00
+            description: 例如：116.02.15（一）12:00。只寫月份（116 年 5 月）會從當月 1 日起變橘色。
             type: string
             required: true
           - name: label
