@@ -95,6 +95,15 @@
     }
   }
 
+  // 從時程的日期文字取得開始時間（臺灣時間），例如「116.02.15（一）12:00」「116 年 5 月」。
+  // 沒寫時間從當天 00:00 起算，沒寫日從當月 1 日起算；看不懂的日期回傳 null。
+  function stepStart(text) {
+    var m = /(\d{2,4})(?:\s*年\s*|[.\/-])(\d{1,2})(?:(?:\s*月\s*|[.\/-])(\d{1,2}))?(?:\s*日)?\s*(?:[（(][^）)]*[）)])?\s*(?:(\d{1,2})[:：](\d{2}))?/.exec(String(text || ""));
+    if (!m) return null;
+    var year = +m[1] < 1911 ? +m[1] + 1911 : +m[1];
+    return Date.UTC(year, m[2] - 1, +(m[3] || 1), +(m[4] || 0) - 8, +(m[5] || 0));
+  }
+
   function renderIntro(data) {
     $("#sub-intro-text").html(paragraphs(data.intro));
 
@@ -110,8 +119,10 @@
 
     var $steps = $("#sub-timeline-list");
     $.each(data.timeline || [], function (i, s) {
+      var start = stepStart(s.date);
+      var reached = start !== null && Date.now() >= start;
       $steps.append(
-        '<li class="sub-step"><div class="sub-step-date">' + esc(s.date) + "</div>" +
+        '<li class="sub-step' + (reached ? " is-reached" : "") + '"><div class="sub-step-date">' + esc(s.date) + "</div>" +
         '<div class="sub-step-label">' + esc(s.label) + "</div>" +
         (s.note ? '<div class="sub-step-note">' + esc(s.note) + "</div>" : "") + "</li>"
       );
